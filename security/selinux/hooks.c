@@ -105,6 +105,7 @@
 #include "avc_ss.h"
 
 struct selinux_state selinux_state;
+struct selinux_state fake_state;
 #ifdef CONFIG_KSU_SUSFS
 extern bool ksu_selinux_hide_running __read_mostly;
 extern int susfs_security_context_to_sid(struct selinux_state *state,

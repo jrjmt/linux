@@ -113,6 +113,7 @@ struct selinux_state {
 void selinux_avc_init(struct selinux_avc **avc);
 
 extern struct selinux_state selinux_state;
+extern struct selinux_state fake_state;
 
 static inline bool selinux_initialized(const struct selinux_state *state)
 {
