@@ -1307,11 +1307,6 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
 	policy->cpu = cpu;
 	policy->governor = NULL;
 
-	down_write(&policy->rwsem);
-
-	policy->cpu = cpu;
-	policy->governor = NULL;
-
 	if (!new_policy && cpufreq_driver->online) {
 		/* Recover policy->cpus using related_cpus */
 		cpumask_copy(policy->cpus, policy->related_cpus);
