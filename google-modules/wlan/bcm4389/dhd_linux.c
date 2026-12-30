@@ -9255,7 +9255,7 @@ dhd_attach(osl_t *osh, struct dhd_bus *bus, uint bus_hdrlen)
 	/* Attach and link in the protocol */
 	if (dhd_prot_attach(&dhd->pub) != 0) {
 		DHD_ERROR(("dhd_prot_attach failed\n"));
-		pr_err("DHD_DBG: dhd_prot_attach failed\n"); goto fail;
+		goto fail;
 	}
 	dhd_state |= DHD_ATTACH_STATE_PROT_ATTACH;
 
@@ -9263,7 +9263,7 @@ dhd_attach(osl_t *osh, struct dhd_bus *bus, uint bus_hdrlen)
 	/* attach the timesync module */
 	if (dhd_timesync_attach(&dhd->pub) != 0) {
 		DHD_ERROR(("dhd_timesync_attach failed\n"));
-		pr_err("DHD_DBG: dhd_timesync_attach failed\n"); goto fail;
+		goto fail;
 	}
 	dhd_state |= DHD_ATTACH_TIMESYNC_ATTACH_DONE;
 #endif /* DHD_TIMESYNC */
@@ -9273,7 +9273,7 @@ dhd_attach(osl_t *osh, struct dhd_bus *bus, uint bus_hdrlen)
 	/* Attach and link in the cfg80211 */
 	if (unlikely(wl_cfg80211_attach(net, &dhd->pub))) {
 		DHD_ERROR(("wl_cfg80211_attach failed\n"));
-		pr_err("DHD_DBG: wl_cfg80211_attach failed\n"); goto fail;
+		goto fail;
 	}
 
 	dhd_monitor_init(&dhd->pub);
@@ -9293,7 +9293,7 @@ dhd_attach(osl_t *osh, struct dhd_bus *bus, uint bus_hdrlen)
 	/* attach debug if support */
 	if (dhd_os_dbg_attach(&dhd->pub)) {
 		DHD_ERROR(("%s debug module attach failed\n", __FUNCTION__));
-		pr_err("DHD_DBG: dhd_os_dbg_attach failed\n"); goto fail;
+		goto fail;
 	}
 #ifdef DEBUGABILITY
 
@@ -9332,7 +9332,7 @@ dhd_attach(osl_t *osh, struct dhd_bus *bus, uint bus_hdrlen)
 #endif /* WL_CFGVENDOR_SEND_HANG_EVENT */
 	if (dhd_sta_pool_init(&dhd->pub, DHD_MAX_STA) != BCME_OK) {
 		DHD_ERROR(("%s: Initializing %u sta\n", __FUNCTION__, DHD_MAX_STA));
-		pr_err("DHD_DBG: dhd_sta_pool_init failed\n"); goto fail;
+		goto fail;
 	}
 
 #ifdef BCM_ROUTER_DHD

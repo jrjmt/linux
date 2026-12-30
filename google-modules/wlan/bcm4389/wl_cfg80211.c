@@ -16977,7 +16977,7 @@ s32 wl_cfg80211_attach(struct net_device *ndev, void *context)
 	}
 	err = wl_setup_wiphy(wdev, dev, context);
 	if (unlikely(err)) {
-		pr_err("WL_DBG: wl_setup_wiphy failed err=%d\n", err); MFREE(dhd->osh, wdev, sizeof(*wdev));
+		MFREE(dhd->osh, wdev, sizeof(*wdev));
 		return -ENOMEM;
 	}
 	wdev->iftype = wl_mode_to_nl80211_iftype(WL_MODE_BSS);
@@ -16998,18 +16998,18 @@ s32 wl_cfg80211_attach(struct net_device *ndev, void *context)
 	cfg->state_notifier = wl_notifier_change_state;
 	err = wl_alloc_netinfo(cfg, ndev, wdev, WL_IF_TYPE_STA, PM_ENABLE, bssidx, ifidx);
 	if (err) {
-		pr_err("WL_DBG: wl_alloc_netinfo failed err=%d\n", err); WL_ERR(("Failed to alloc net_info (%d)\n", err));
+		WL_ERR(("Failed to alloc net_info (%d)\n", err));
 		goto cfg80211_attach_out;
 	}
 	err = wl_init_priv(cfg);
 	if (err) {
-		pr_err("WL_DBG: wl_init_priv failed err=%d\n", err); WL_ERR(("Failed to init iwm_priv (%d)\n", err));
+		WL_ERR(("Failed to init iwm_priv (%d)\n", err));
 		goto cfg80211_attach_out;
 	}
 
 	err = wl_setup_rfkill(cfg, TRUE);
 	if (err) {
-		pr_err("WL_DBG: wl_setup_rfkill failed err=%d\n", err); WL_ERR(("Failed to setup rfkill %d\n", err));
+		WL_ERR(("Failed to setup rfkill %d\n", err));
 		goto cfg80211_attach_out;
 	}
 
@@ -17018,7 +17018,7 @@ s32 wl_cfg80211_attach(struct net_device *ndev, void *context)
 		err = register_netdevice_notifier(&wl_cfg80211_netdev_notifier);
 		if (err) {
 			wl_cfg80211_netdev_notifier_registered = FALSE;
-			pr_err("WL_DBG: register_netdevice_notifier failed err=%d\n", err); WL_ERR(("Failed to register notifierl %d\n", err));
+			WL_ERR(("Failed to register notifierl %d\n", err));
 			goto cfg80211_attach_out;
 		}
 	}
@@ -17066,7 +17066,7 @@ s32 wl_cfg80211_attach(struct net_device *ndev, void *context)
 #ifdef WL_NAN
 	err = wl_cfgnan_attach(cfg);
 	if (err) {
-		pr_err("WL_DBG: wl_cfgnan_attach failed err=%d\n", err); WL_ERR(("Failed to attach nan module %d\n", err));
+		WL_ERR(("Failed to attach nan module %d\n", err));
 		goto cfg80211_attach_out;
 	}
 #endif /* WL_NAN */
@@ -17075,7 +17075,7 @@ s32 wl_cfg80211_attach(struct net_device *ndev, void *context)
 #if defined(DHD_DSCP_POLICY)
 	err = dhd_dscp_policy_attach(cfg);
 	if (err != BCME_OK) {
-		pr_err("WL_DBG: dhd_dscp_policy_attach failed err=%d\n", err); WL_ERR(("Failed to attach DSCP module %d\n", err));
+		WL_ERR(("Failed to attach DSCP module %d\n", err));
 		goto cfg80211_attach_out;
 	}
 #endif /* defined(DHD_DSCP_POLICY) */
