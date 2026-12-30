@@ -2269,7 +2269,6 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
 			    unsigned int relation)
 {
 	unsigned int old_target_freq = target_freq;
-	unsigned int idx = 0;
 
 	if (cpufreq_disabled())
 		return -ENODEV;
