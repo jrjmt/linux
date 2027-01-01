@@ -7,7 +7,7 @@
 #ifndef __FRAMEWORK_H_
 #define __FRAMEWORK_H_
 
-#ifdef CONFIG_GS_ACPM_MODULE
+#if IS_ENABLED(CONFIG_GS_ACPM)
 #include "common.h"
 #endif
 
@@ -297,7 +297,7 @@ struct speedyops {
 
 extern struct speedyops speedyops;
 
-#ifdef CONFIG_GS_ACPM_MODULE
+#if IS_ENABLED(CONFIG_GS_ACPM)
 /**
  * acpm_get_buffer - Get an ACPM named buffer. This handle old ACPM cases.
  *
