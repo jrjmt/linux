@@ -8,7 +8,7 @@
 #ifndef __COMMON_H__
 #define __COMMON_H__
 
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 #include "acpm_power_stats.h"
 #else
 struct power_stats_buffer;
@@ -103,7 +103,7 @@ struct acpm_ops {
 struct plugin_buffer {
 	u32 size;
 	u32 address;
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	const struct plugin_buffer *next;
 #else
 	u32 next;
@@ -122,7 +122,7 @@ struct plugin_buffer {
  *			and info.build_version[47] == 0
  */
 struct plugin_ops {
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	s32 (*ipc_handler)(struct ipc_cmd_info *cmd, u32 ch_num);
 	s32 (*irq_handler)(u32 intr);
 	s32 (*timer_event_handler)(void);
@@ -134,7 +134,7 @@ struct plugin_ops {
 	u32 extern_func;
 #endif
 	struct build_info info;
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	const struct plugin_buffer *buffers;
 #else
 	const u32 buffers;
@@ -165,7 +165,7 @@ struct timer_desc {
  */
 struct plugin {
 	u32 id;
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	void *base_addr;
 	struct acpm_ops *acpm_ops;
 	struct plugin_ops *plugin_ops;
@@ -180,7 +180,7 @@ struct plugin {
 	u8 is_attached;
 	u32 size;
 	u8 stay_attached;
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	const char *fw_name;
 #else
 	u32 fw_name;
