@@ -34,13 +34,13 @@
  * @intr_flag_offset:	Field offset for Mailbox interrupt pending register.
  */
 struct acpm_framework {
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	struct plugin *plugins;
 #else
 	u32 plugins;
 #endif
 	u32 num_plugins;
-#ifndef CONFIG_GS_ACPM_MODULE
+#if !IS_ENABLED(CONFIG_GS_ACPM)
 	struct ipc_channel *ipc_channels;
 #else
 	u32 ipc_channels;
