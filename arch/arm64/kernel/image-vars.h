@@ -126,7 +126,7 @@ KVM_NVHE_ALIAS(pkvm_force_nc);
 #endif
 
 #ifdef CONFIG_TRACING
-KVM_NVHE_ALIAS(__lshrti3);
+// KVM_NVHE_ALIAS(__lshrti3);
 #endif
 
 #endif /* CONFIG_KVM */
